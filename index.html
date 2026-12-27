@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SH x HZ Days</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF8F5;--card:#F0EBE1;--ice:#EDF3F8;--blue:#7BA0C7;--deep:#5A82AC;--cloud:#DCE8F3;--yolk:#FFF1B5;--ink:#3B231C;--sub:#73635C;--line:#E2DCD5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 'Noto Sans TC',sans-serif;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:center;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;border-bottom:1px solid var(--line)}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 13px;cursor:pointer}
+button:hover,button:active,a:hover{border-color:var(--deep);color:var(--deep)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:520px;margin:auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:'Playfair Display','Noto Serif TC',serif;font-weight:600;line-height:1.35;margin:12px 0}
+h2{font-size:21px}h3{font-size:17px}
+i{font-family:'Playfair Display',serif;color:var(--blue);font-weight:500}
+.box{position:relative;background:var(--card);border-radius:18px;padding:14px 16px;margin:14px 0}
+.box::before{content:'';position:absolute;inset:0;border:1px solid var(--line);border-radius:18px;filter:url(#wob);pointer-events:none}
+.ice{background:var(--ice)}
+.hero{text-align:center;padding:28px 12px;background:repeating-linear-gradient(90deg,#dce8f399 0 28px,transparent 28px 56px),repeating-linear-gradient(#dce8f399 0 28px,transparent 28px 56px) var(--bg)}
+.hero h1{font-size:clamp(46px,15vw,72px)}.hero h1 b{color:var(--blue);font-style:italic}.hero h1 span{font:400 .5em 'Noto Sans TC',sans-serif}
+.sticker{display:inline-block;background:#fff;border:1px solid var(--ink);border-radius:50%;padding:7px 20px;transform:rotate(-5deg);font-size:13px}
+.count{display:inline-block;background:var(--yolk);border-radius:99px;padding:8px 24px;font-weight:700;margin:18px}
+svg.art{width:100%;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{animation:f 3.5s ease-in-out infinite;transform-box:fill-box}
+@keyframes f{50%{transform:translateY(-5px)}}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.days button{flex:none;line-height:1.35}
+.pop{animation:p .45s}@keyframes p{0%{transform:translateY(14px)}60%{transform:translateY(-5px)}}
+ol{list-style:none;padding:0;margin:0}
+ol li{display:grid;grid-template-columns:54px 14px 1fr;gap:8px;position:relative;padding-bottom:16px}
+ol li::after{content:'';position:absolute;left:68px;top:18px;bottom:-4px;border-left:2px dashed var(--blue)}
+ol li:last-child::after{display:none}
+time{font:600 13px 'Playfair Display',serif;text-align:right;padding-top:3px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--blue);margin-top:7px}
+.flex .dot{background:var(--bg);border:2px dashed var(--deep);width:15px;height:15px;margin:5px 0 0 -1px}
+small{display:block;color:var(--sub);font-size:13px}
+.train{border:1px dashed var(--deep);border-radius:6px;padding:2px 8px;font-size:13px;display:inline-block}
+.ico{width:26px;height:26px;vertical-align:middle;margin-right:6px;fill:none;stroke:var(--deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ul{padding-left:20px;margin:6px 0}
+label{display:flex;gap:10px;align-items:center;flex:1}input[type=checkbox]{width:18px;height:18px;accent-color:var(--deep)}
+.done span{text-decoration:line-through;color:var(--sub)}
+.row{display:flex;gap:8px;align-items:center;padding:4px 0}
+.row input[type=text]{flex:1;min-width:0;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.x{border:0;background:none;color:var(--sub);padding:2px 8px}
+a{color:var(--ink)}.call{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}.call b{text-align:right}
+.tag{background:var(--deep);color:#fff;border-radius:6px;font-size:12px;padding:1px 7px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.hero{padding:64px 12px}.pill{display:inline-flex;align-items:center;gap:14px;padding:4px 4px 4px 22px;border-color:var(--ink)}
+.pill b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff}
+.cd{text-align:right;font:600 22px 'Playfair Display','Noto Serif TC',serif;margin-top:12px}.cd small{color:var(--deep);letter-spacing:.2em}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;font-size:18px}summary::-webkit-details-marker{display:none}summary::after{content:'＋';margin-left:auto;color:var(--deep)}[open] summary::after{content:'－'}
+.star{list-style:none;padding:0}.star li{position:relative;padding-left:22px;margin:4px 0}
+.star li::before,.st::before{content:'';position:absolute;left:0;top:.35em;width:14px;height:14px;background:var(--deep);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.st{position:relative;padding-left:22px}
+.sos h3{display:inline-block;margin:0;background:linear-gradient(transparent 62%,var(--yolk) 62%)}
+.num{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}.num:last-child{border:0}.num div{flex:1;min-width:0}.num strong{display:block}
+.num button,.dial{font-size:13px;padding:4px 12px;white-space:nowrap}.dial{background:var(--yolk);border:1px solid var(--line);border-radius:99px;text-decoration:none}
+.white{background:#fff}
+.home{background:var(--card)}.home .cd small{color:var(--sub)}.pf{font-family:'Playfair Display',serif}.big{font-size:18px}.sos h2{font-size:44px;margin:0}
+.hd{display:flex;align-items:center;justify-content:space-between}.hd svg{width:74px;height:40px;flex:none;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.badge{font:600 20px 'Playfair Display',serif;border:1px solid var(--line);border-radius:12px;padding:2px 14px;background:var(--ice)}.badge.y{background:var(--yolk)}
+.tri{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;padding-top:14px}.tri .c{font:600 36px/1.2 'Playfair Display',serif}.tri .t{font-weight:700;color:var(--sub)}.tri small{font-size:14px}
+.mid svg{width:58px;fill:var(--yolk);stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hotel{display:flex;gap:10px;align-items:flex-start}.hotel>div{flex:1;min-width:0}.bed{width:56px;flex:none;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.z{animation:z 3s ease-in-out infinite;font:600 11px 'Playfair Display',serif;fill:var(--deep);stroke:none}@keyframes z{50%{transform:translateY(-4px);opacity:.5}}
+.fl{padding:12px 16px}.fl .top{border-bottom:1px dashed #c9d6e3;padding-bottom:8px;font-size:14px;color:var(--sub)}
+.badge{font:600 17px 'Playfair Display',serif;background:var(--bg);color:var(--ink);padding:0 12px;border-radius:10px}
+.tri{padding-top:10px;line-height:1.5}.tri .c{font-size:28px;color:var(--ink)}.tri .t{font:600 18px 'Playfair Display',serif;color:var(--ink);margin-top:2px}.tri small{color:var(--sub);font-size:13px}
+.mid{padding:0 6px}.mid svg{width:46px;fill:none;stroke:var(--deep);stroke-width:1.8;display:block;margin:0 auto -2px}.mid small{display:block;border-top:1px dashed var(--blue);padding-top:2px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence baseFrequency=".035" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+/* ===== 資料區：更新航班、住宿、行程、清單、電話改這裡 ===== */
+const FLIGHTS=[['2027.01.14（四）','BR2400','TSA','08:00','PVG','10:00'],['2027.01.18（一）','BR721','PVG','20:10','TPE','22:10']];
+const HOTELS=[['上海｜01.14-01.16','琪邸酒店式公寓(上海外滩店)','上海黄浦区汉口路515号汇金大厦H楼','13671838566','+8613671838566'],['杭州｜01.16-01.18','忆泊酒店(杭州西湖湖滨河坊街店)','浙江杭州上城区中山中路171号','+86-571-78188688','+8657178188688']];
+const TRAIN={3:{車次:'',時間:'',車站:''},5:{車次:'',時間:'',車站:''}};
+/* 行程格式：'時間|內容|小字'；開頭 * = 彈性節點，! = 高鐵 */
+const DAYS=[
+{d:'01/13',w:'三',t:'行前準備',s:['|確認護照、台胞證、機票及住宿資料','|確認手機網路、支付工具','|整理行李及保暖衣物']},
+{d:'01/14',w:'四',t:'抵達上海・外灘 Citywalk',s:['05:00|起床、準備出發','06:00|前往機場','08:00|TSA→PVG','10:00|抵達上海浦東機場|開通 eSIM、入境及領取行李','noon|搭地鐵前往飯店|寄放行李','noon|午餐：舒蔡記生煎菜飯','aft.|citywalk|上海郵政博物館;虹書舫;上海證券博物館;外白渡橋;不只空間;洛克外灘源;圓明園路/北京東路;上海清算所（外觀拍照）;外灘觀景平台','18:00|外灘點燈','eve.|晚餐：蟹黃麵','*eve.|陸家嘴或逛南京路步行街'],
+ we:['上海約 3～7°C','江邊風大，晚上體感可能更冷'],wr:['發熱衣＋毛衣＋厚外套','長褲、厚襪子、好走的鞋','圍巾必備，怕冷可帶手套'],m:['機場至市區搭乘地鐵約需 1 小時 20 分鐘','當天步行時間較長，建議穿著舒適的鞋子','第一天以外灘周邊為主，晚上是否增加行程可以依大家體力決定']},
+{d:'01/15',w:'五',t:'暴走上海：同濟大學・新天地・豫園',s:['07:00|起床、早餐','09:00|前往同濟大學','morn.|參觀同濟大學校園','noon|同濟大學食堂用餐（視開放及用餐安排）','aft.|新天地（石庫門、二期）;豫園及豫園商城','eve.|巴奴毛肚火鍋或其他上海本幫菜','*eve.|逛南京路步行街'],
+ we:['上海約 3～10°C','早晚偏冷、室內外溫差較明顯'],wr:['發熱衣＋毛衣＋大衣或羽絨外套','長褲、舒適好走的鞋','可準備圍巾，方便室內外穿脫'],m:['校園參觀及食堂用餐時間依當日情況調整','前往豫園及新天地視交通狀況安排順序','上午主要行程是同濟大學，下午以新天地及豫園為主，晚上的逛街活動可以自由決定。']},
+{d:'01/16',w:'六',t:'Last上海：武康路・愚園路・前往杭州',s:['07:30|起床','08:30|出門吃早餐','morn.|飯店寄放行李，下午返回取行李','morn.|上海街區散步|武康大樓、武康路周邊;宋慶齡故居;安福路：citywalk、逛特色小店;愚園路：citywalk、逛特色小店','noon|午餐：依當時所在位置選擇餐廳','14:00|回飯店取行李','!15:00~|搭乘高鐵前往杭州','aft.|抵達杭州後打車前往飯店','aft.|飯店 Check-in、稍作休息','aft.|南宋御街;河坊街;龍翔橋周邊','eve.|晚餐：杭幫菜'],
+ we:['上海約 3～10°C','杭州約 -1～11°C','杭州較濕冷，抵達杭州後可能感覺更冷'],wr:['發熱衣＋毛衣＋羽絨外套','長褲、厚襪子、舒適鞋','外套建議選擇方便搭高鐵及搬行李的款式'],m:['上午以步行及地鐵移動為主','14:00~ 返回飯店取行李','高鐵班次及車站請依訂票資訊確認','上午以武康路、愚園路為主要行程，逛街時間彈性安排。']},
+{d:'01/17',w:'日',t:'杭州：靈隱寺・西湖',s:['07:00|起床','08:00|出門吃早餐','morn.|靈隱寺;虎跑寺','noon|午餐','aft.|西湖|柳浪聞鶯;雷峰塔;花港觀魚;三潭印月;蘇堤、白堤;斷橋殘雪','eve.|晚餐：杭幫菜','*eve.|湖濱銀泰或其他／回飯店休息','eve.|<b class="big">回飯店整理行李</b>'],
+ we:['杭州約 2～11°C','濕冷且戶外風較明顯、早晚尤其寒冷'],wr:['發熱衣＋厚毛衣＋羽絨外套','保暖長褲、厚襪子','圍巾、手套','防滑且好走的鞋子'],m:['本日戶外活動最多，建議穿著最保暖的一套','靈隱寺及西湖周邊基本上以打車或步行為主','部分景點之間需要步行','西湖依天氣及體力選擇景點，不一定會環湖','若遇到下雨或氣溫太低，可能會適度減少西湖周邊景點']},
+{d:'01/18',w:'一',t:'杭州 → 上海・返台',s:['07:30|起床、早餐','10:00~|出發前往杭州車站','!11:00~|搭乘高鐵返回上海','*aft.|南京西路：LV郵輪、周邊逛街','aft.|回同濟取行李','16:00~|出發前往浦東機場','~18:00|抵達機場（報到、行李托運及安檢）','20:10|PVG→TPE|切 eSIM、入境及領取行李'],
+ we:['杭州約 3～12°C','上海約 5～11°C','早晚偏冷'],wr:['毛衣＋保暖外套','長褲、舒適鞋'],m:['杭州至上海高鐵車次以實際訂票為準','務必預留足夠時間前往機場','最後一天以順利返台為優先，購物時間依交通及當日狀況彈性調整']}];
+const NOTES=['上海天氣 3° - 11°','杭州天氣 -1° - 12°','上海、杭州整體偏濕冷','江邊、湖邊風大，注意保暖、防風！（室內可能沒暖氣，一定要選擇保暖的貼身衣物）'];
+const PREP={'行前準備':'護照,台胞證,eSIM,保險,信用卡海外能用,換匯領錢,拍照容量,靈隱寺預約（1/10 起可約 1/17）'};
+const PACK={'隨身包包':'手機,錢包,護照,台胞證,行動電源,手機支架,衛生紙、濕紙巾,個人藥品','化妝保養':'卸妝,洗面乳,化妝水,乳液,護唇膏,身體乳,防曬','衣物':'內衣褲,襪子,發熱衣,睡衣,上衣,下身,外套,帽子、圍巾、手套,鞋子','個人用品':'眼鏡,墨鏡,口罩,常備藥品,護墊、衛生棉,牙刷、牙膏,洗髮、潤髮、沐浴乳（Eva帶）,壓縮毛巾（Eva帶）','3C':'手機充電線,轉接頭,插頭','其他':'髒衣袋,家裡鑰匙,回台現金/信用卡/悠遊卡'};
+const SOS={'中國當地':[['報案 / 警察','110'],['救護車 / 急救','120'],['消防隊','119'],['政府熱線','12345']],
+'聯絡與保險':[['Sina中國門號','187-2157-8103','+8618721578103'],['trip','02-77163888','+886277163888'],['保險（新光）24小時急難救助華語專線','+886-2-2326-6722']],
+'台灣官方':[['外交部旅外國人 24 小時緊急服務專線（從台灣撥：0800-085-095）','+886-800-085-095'],['台旅會上海辦事分處<small>上海市黄浦區西藏中路168號都市總部大樓1002單元（郵政編號：200001）</small>','+86-21-6351-0909']]};
+/* ===== 資料區結束 ===== */
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const svg=p=>`<svg class="ico" viewBox="0 0 24 24"><path d="${p}"/></svg>`;
+const SUN=svg('M8 4V2M3 9H1M4 5L3 4M12 5l1-1M5 11a4 4 0 117-4M8 20a4 4 0 010-8 6 6 0 0111 1 3.5 3.5 0 01-1 7z'),SHIRT=svg('M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 3-7 3-8 0z'),TALK=svg('M4 4h16v12H11l-5 4v-4H4zM8 10h.1M12 10h.1M16 10h.1');
+const ART=`<svg class="art" viewBox="0 0 340 170" aria-hidden="true">
+<g class="f"><path d="M45 140L58 90L71 140M58 90V25M58 25v-12"/><circle cx="58" cy="78" r="13"/><circle cx="58" cy="40" r="8"/></g>
+<path d="M95 140q45-65 90 0M110 140q30-38 60 0M92 112q48-35 96 0"/>
+<g class="f" style="animation-delay:-1s"><path d="M195 138v-28h45q28 3 32 28zM205 118h12v9h-12zM225 118h12v9h-12z"/></g>
+<g class="f" style="animation-delay:-2s"><circle cx="305" cy="105" r="17"/><circle cx="292" cy="90" r="7"/><circle cx="318" cy="90" r="7"/><path d="M299 103h.1M311 103h.1M301 112q4 4 8 0M291 120q-8 20 14 20t14-20"/></g>
+<g class="f"><path d="M130 35h28v15q-3 12-14 12t-14-12zM158 39q14 0 0 12M138 27q-5-6 0-11M150 27q-5-6 0-11M230 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM280 40v10M275 45h10"/></g>
+<path d="M10 148q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke-dasharray="6 6"/></svg>`;
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const AIR={TSA:'台北松山',PVG:'上海浦東',TPE:'桃園機場'};const fresh=()=>Object.entries({...PREP,...PACK}).flatMap(([g,s])=>s.split(',').map(n=>({g,n,c:false})));
+let list=get('shhz-list',null)||fresh();
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
+const left=Math.round((Date.parse('2027-01-14')-Date.parse(today))/864e5);
+list.forEach(x=>{if(x.n=='洗髮、潤髮、沐浴乳'||x.n=='壓縮毛巾')x.n+='（Eva帶）'});{const K=x=>x.g+'|'+x.n;let seen=get('shhz-seen',null)||fresh().map(K);fresh().forEach(x=>{if(!seen.includes(K(x))){list.push(x);seen.push(K(x))}});set('shhz-seen',seen)}set('shhz-list',list);let tab=0,day=left<=1&&left>=-4?1-left:0,sub=0;
+const TABS=['首頁','行程','行前','資訊','緊急'];
+const ul=(a,c='')=>`<ul class="${c}">`+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+function cd(){const m=Math.ceil((Date.parse('2027-01-14T08:00+08:00')-Date.now())/6e4);return m>0?`${m/1440|0} 天｜${(m%1440)/60|0} 時｜${m%60} 分<small>出發倒數</small>`:left>=-4?`Day ${Math.max(1,1-left)}`:'旅程完成'}
+function home(){return `<div class="box hero"><h1><b>SH</b> <span>x</span> HZ <b>Days</b></h1><button class="pill" data-tab="1">01.14 – 01.18 <b>→</b></button></div>${ART}<div class="cd">${cd()}</div>`}
+setInterval(()=>{const e=$('.cd');if(e)e.innerHTML=cd()},15000);
+function plan(){const D=DAYS[day];return `<div class="days">${DAYS.map((x,i)=>`<button class="${i==day?'on':''}" data-day="${i}"><span class="pf"><span style="font-size:17px">Day ${i}</span><br><span style="font-size:14px">${x.d}</span></span>（${x.w}）</button>`).join('')}</div><div class="pop"><h2>${D.t}</h2><ol>${D.s.map((r,i)=>{const flex=r[0]=='*',tr=r[0]=='!';const[t,n,s]=r.slice(flex||tr?1:0).split('|');const prev=i?D.s[i-1].replace(/^[*!]/,'').split('|')[0]:'';return `<li class="${flex?'flex':''}"><time>${/^[a-z]+\.$/.test(t)&&t==prev?'':t}</time><span class="dot"></span><div>${n.split(';').join('<br>')}${s?(s.includes(';')?`<br>${s.split(';').join('<br>')}`:`<small>${s}</small>`):''}${tr?`<br><span class="train">${Object.entries(TRAIN[day]).map(([k,v])=>k+' '+(v||'＿＿')).join('／')}</span>`:''}</div></li>`}).join('')}</ol>${D.we?[[SUN,'weather',D.we],[SHIRT,'wear',D.wr],[TALK,'murmur',D.m]].map(([a,b,c],i)=>`<details class="box ${i==2?'':'ice'}"><summary>${a}<i>${b}</i></summary>${i==2?ul(c,'star'):ul(c)}</details>`).join(''):''}</div>`}
+function prep(){const names=['行前注意','行前準備','行李清單'];let h=`<h2><i>before</i> you go</h2><div class="days">${names.map((n,i)=>`<button class="${i==sub?'on':''}" data-sub="${i}">${n}</button>`).join('')}</div>`;
+if(!sub)return h+`<div class="box ice">${ul(NOTES,'star')}</div>`;
+for(const g of Object.keys(sub==1?PREP:PACK))h+=`<div class="box"><h3>${g}</h3>${list.map((x,i)=>x.g==g?`<div class="row ${x.c?'done':''}"><label><input type="checkbox" data-c="${i}" ${x.c?'checked':''}><span>${esc(x.n)}</span></label><button class="x" data-del="${i}" aria-label="刪除">✕</button></div>`:'').join('')}<div class="row"><input type="text" aria-label="新增項目到${g}"><button data-add="${g}">新增</button></div></div>`;
+return h+(sub==2?'<small>＊眼鏡、墨鏡、帽子等可視自身情況或穿衣搭配攜帶歐！</small>':'')+'<p><button data-reset>還原預設</button></p>'}
+const PLANE='<svg viewBox="0 0 62 28"><path d="M10 22h40q8 0 8-5t-8-5H34L24 2h-6l5 10H12l-4-5H4l3 10z"/></svg>';
+const dur=(a,b)=>{const m=(+b.slice(0,2)*60+ +b.slice(3))-(+a.slice(0,2)*60+ +a.slice(3));return `${m/60|0}h${String(m%60).padStart(2,'0')}m`};
+function info(){return `<div class="hd"><h2><i>flight</i> 航班資訊</h2><svg class="f" viewBox="0 0 74 40"><path d="M2 24h12M8 30h14" stroke-dasharray="3 4"/><path d="M28 26h30q8 0 8-5t-8-5H46L36 5h-6l5 11H28l-4-5h-4l3 10z"/></svg></div>${FLIGHTS.map(([d,no,a,t1,b,t2],i)=>`<div class="box ice fl"><div class="top"><span>${d}</span><span class="badge">${no}</span></div><div class="tri"><div><div class="c">${a}</div>${AIR[a]}<div class="t">${t1}</div></div><div class="mid">${PLANE}<small>${dur(t1,t2)}</small></div><div><div class="c">${b}</div>${AIR[b]}<div class="t">${t2}</div></div></div></div>`).join('')}<div class="hd"><h2><i>stay</i> 住宿資訊</h2><svg class="bed" viewBox="0 0 56 40"><path d="M4 36V16M4 28h42v8M4 28v-6h14a4 4 0 014 4M30 28v-4q0-4 5-4h8q4 0 4 4v4"/><text class="z" x="36" y="12">z</text><text class="z" x="44" y="8" style="animation-delay:-1s">z</text><text class="z" x="51" y="4" style="animation-delay:-2s">z</text></svg></div>${HOTELS.map(([c,n,a,p,l])=>`<div class="box">${c}<h3>${n}</h3>${a}<br><a href="tel:${l}">${p}</a><br><button data-copy="${a}">複製地址</button></div>`).join('')}`}
+const num=([n,p,l])=>`<div class="num"><div><strong>${n}</strong>${p}</div><button data-copy="${p}">複製</button><a class="dial" href="tel:${l||p.replace(/-/g,'')}">撥打</a></div>`;
+function sos(){const C=SOS['聯絡與保險'],G=[['旅行聯絡',[C[1],C[0],C[2]]],['中國當地',SOS['中國當地']],['台灣協助',SOS['台灣官方']]];return `<div class="sos"><h2>SOS</h2><div class="box ice"><span class="tag">優先撥打</span>${num(['海基會緊急服務專線（急難救助專線）<small>從台灣撥：02-2533-9995</small>','+886-2-2533-9995'])}</div>${G.map(([g,a],i)=>`<div class="box ${i%2?'':'white'}"><h3>${g}</h3>${a.map(num).join('')}</div>`).join('')}</div>`}
+function draw(){document.body.classList.toggle('home',tab==0);$('#nav').innerHTML=TABS.map((n,i)=>`<button class="${i==tab?'on':''}" data-tab="${i}">${n}</button>`).join('');$('#app').innerHTML=[home,plan,prep,info,sos][tab]()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.copy){const done=()=>b.textContent='已複製';navigator.clipboard?.writeText(d.copy).then(done).catch(()=>b.textContent='請長按複製');return}
+if(d.tab){tab=+d.tab;scrollTo(0,0)}if(d.day)day=+d.day;if(d.sub)sub=+d.sub;
+if(d.del)list.splice(+d.del,1);
+if(d.add){const n=b.previousElementSibling.value.trim();if(!n)return;list.push({g:d.add,n,c:false})}
+if('reset' in d){if(b.textContent!='再按一次確認'){b.textContent='再按一次確認';return}list=fresh()}
+set('shhz-list',list);const x=$('.days')?.scrollLeft;draw();if(x&&$('.days'))$('.days').scrollLeft=x});
+document.addEventListener('change',e=>{const i=e.target.dataset.c;if(i){list[i].c=e.target.checked;set('shhz-list',list);draw()}});
+draw();
+</script></body></html>
